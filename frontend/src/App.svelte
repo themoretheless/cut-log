@@ -37,7 +37,7 @@
   })
 
   $effect(() => {
-    const saved = localStorage.getItem('theme')
+    const saved = window.localStorage?.getItem('theme')
     isDark = saved !== 'light'
     applyTheme()
     if (isDark) startStars()
@@ -46,7 +46,7 @@
 
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', isDark ? '' : 'light')
-    localStorage.setItem('theme', isDark ? 'dark' : 'light')
+    window.localStorage?.setItem('theme', isDark ? 'dark' : 'light')
   }
 
   function toggleTheme() {
